@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive banking management demo built with HTML, CSS and JavaScript.">
+  <title>Northstar Bank | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>northstar <small>bank</small></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-page="transactions"><span>↔</span> Transactions</button>
+      <button class="nav-link" data-page="profile"><span>♙</span> My profile</button>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span>✧</span><b>Your money, your control</b><small>This is a local demo. No real money moves.</small></div>
+        <button class="nav-link logout" id="logoutBtn"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageCrumb">Dashboard</b></div>
+        <div class="top-user"><span class="online-dot"></span><span id="headerName">Demo Customer</span><div class="avatar" id="headerAvatar">D</div></div>
+      </header>
+
+      <section class="page" id="dashboardPage">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR FINANCIAL OVERVIEW</p><h1>Good day, <span id="welcomeName">there</span> <em>✦</em></h1><p class="muted">Here's what's happening with your account today.</p></div>
+          <div class="today" id="today"></div>
+        </div>
+        <section class="balance-card">
+          <div class="balance-top"><span>◈ &nbsp; TOTAL ACCOUNT BALANCE</span><span class="account-chip" id="accountTypeChip">Savings account</span></div>
+          <div class="balance-line"><strong id="balanceValue">₹ 0.00</strong><button id="toggleBalance" aria-label="Toggle balance visibility">◉</button></div>
+          <div class="balance-bottom"><div><small>ACCOUNT NUMBER</small><b id="maskedAccount">•••• •••• 0000</b></div><div><small>ACCOUNT STATUS</small><b><i class="online-dot"></i> Active</b></div><div class="bank-symbol">N</div></div>
+        </section>
+
+        <div class="section-heading"><div><h2>Quick actions</h2><p class="muted">Manage your money in a few simple steps.</p></div></div>
+        <div class="action-grid">
+          <button class="action-card" data-action="deposit"><span class="action-icon green">↓</span><span><b>Deposit</b><small>Add funds to account</small></span><i>›</i></button>
+          <button class="action-card" data-action="withdraw"><span class="action-icon coral">↑</span><span><b>Withdraw</b><small>Take out funds</small></span><i>›</i></button>
+          <button class="action-card" data-action="transfer"><span class="action-icon blue">➤</span><span><b>Transfer</b><small>Send to another account</small></span><i>›</i></button>
+        </div>
+
+        <div class="section-heading recent-heading"><div><h2>Recent transactions</h2><p class="muted">Your latest account activity.</p></div><button class="text-button" data-page="transactions">View all&nbsp; ›</button></div>
+        <div class="table-card" id="recentTable"></div>
+        <div class="insight-grid">
+          <div class="insight"><span class="insight-icon green">↓</span><div><small>Money in (recent)</small><b id="moneyIn">₹0.00</b></div></div>
+          <div class="insight"><span class="insight-icon coral">↑</span><div><small>Money out (recent)</small><b id="moneyOut">₹0.00</b></div></div>
+          <div class="insight reassurance"><span>✧</span><div><b>You're in control</b><small>Review your activity regularly and keep your sign-in details private.</small></div></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="transactionsPage">
+        <div class="page-heading"><div><p class="eyebrow">ACCOUNT ACTIVITY</p><h1>Transactions</h1><p class="muted">A clear record of your account movements.</p></div></div>
+        <div class="filter-row"><label class="search"><span>⌕</span><input id="searchTransactions" type="search" placeholder="Search transactions or reference..."></label><select id="filterTransactions"><option value="ALL">All transactions</option><option value="DEPOSIT">Deposits</option><option value="WITHDRAWAL">Withdrawals</option><option value="TRANSFER_IN">Transfers received</option><option value="TRANSFER_OUT">Transfers sent</option></select></div>
+        <div class="table-card" id="allTransactions"></div>
+      </section>
+
+      <section class="page hidden" id="profilePage">
+        <div class="page-heading"><div><p class="eyebrow">ACCOUNT SETTINGS</p><h1>My profile</h1><p class="muted">Your demo account information.</p></div></div>
+        <div class="profile-card"><div class="profile-header"><div class="profile-avatar" id="profileAvatar">D</div><div><h2 id="profileName">Demo Customer</h2><p class="muted">Northstar demo customer</p></div><span class="account-chip">Active account</span></div>
+          <div class="profile-grid"><div><small>FULL NAME</small><b id="profileFullName"></b></div><div><small>EMAIL ADDRESS</small><b id="profileEmail"></b></div><div><small>ACCOUNT NUMBER</small><b id="profileAccount"></b></div><div><small>ACCOUNT TYPE</small><b id="profileType"></b></div><div><small>AVAILABLE BALANCE</small><b id="profileBalance"></b></div><div><small>MEMBER SINCE</small><b id="profileSince"></b></div></div>
+        </div>
+        <div class="notice"><b>ⓘ &nbsp; Demo application</b><p>Profile and transaction data are saved only in this browser using LocalStorage. This project does not connect to MySQL or perform real banking operations.</p></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 Northstar Bank · Student project</span><span>✧ Demo only — not a real bank</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-x" id="closeModal" aria-label="Close">×</button>
+      <p class="eyebrow">ACCOUNT ACTION</p><h2 id="modalTitle">Deposit funds</h2><p class="muted" id="modalDescription">Add demo funds to your account.</p>
+      <form id="transactionForm">
+        <label>Amount (INR)<input id="amountInput" type="number" min="1" max="1000000" step="0.01" required placeholder="Enter amount"></label>
+        <label class="recipient-field hidden" id="recipientField">Recipient account number<input id="recipientInput" type="text" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="12-digit demo account number"></label>
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+        <button class="primary-btn" id="confirmAction" type="submit">Confirm deposit</button>
+      </form>
+      <p class="modal-foot">✧ Demo transactions only. No real money is moved.</p>
+    </div>
+  </div>
+
+  <div class="auth-screen hidden" id="authScreen">
+    <div class="auth-box"><a class="brand auth-brand" href="#"><span class="brand-mark">N</span><span>northstar <small>bank</small></span></a>
+      <p class="eyebrow">WELCOME TO NORTHSTAR</p><h1 id="authTitle">Sign in to your account</h1><p class="muted">Use a demo profile saved in this browser.</p>
+      <div class="auth-tabs"><button class="selected" data-auth="login">Sign in</button><button data-auth="register">Create account</button></div>
+      <form id="authForm"><label class="name-field hidden">Full name<input id="authName" placeholder="Your full name"></label><label>Email address<input id="authEmail" type="email" required placeholder="you@example.com"></label><label>Password<input id="authPassword" type="password" required minlength="4" placeholder="At least 4 characters"></label><label class="type-field hidden">Account type<select id="authType"><option>Savings</option><option>Current</option></select></label><p class="form-message" id="authMessage"></p><button class="primary-btn" id="authSubmit">Sign in</button></form>
+      <p class="demo-warning">Educational demo only. Do not use a real password or sensitive personal information.</p>
+      <button class="demo-link" id="demoLogin">Continue with sample demo account</button>
+    </div>
+  </div>
+</body>
+</html>
